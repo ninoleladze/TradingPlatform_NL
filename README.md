@@ -1,0 +1,115 @@
+# TradingPlatform_NL
+
+A menu-driven C# console application simulating a multi-asset trading platform. Users register as a **Trader**, **Investor**, or **Admin**, each with a distinct role and menu, and trade virtual stocks, crypto, bonds, and commodities against a simulated market.
+
+Built as a final project for the C# Programming Fundamentals course at IT Step Academy.
+
+## Features
+
+**Authentication**
+- Registration and login with BCrypt-hashed passwords (no plaintext storage)
+- Mandatory 2FA — a 6-digit one-time code emailed on every login, with a 5-minute expiry and a 5-attempt lockout against brute-forcing
+- Input validated with FluentValidation before it ever reaches a service
+
+**Trading (Trader role)**
+- Buy / sell across four asset types: stocks, crypto, bonds, commodities
+- Short selling with 50% margin collateral, tracked as a real position with a matching cover flow
+- Stop-loss and take-profit order placement
+- Per-trade fee, discounted for VIP accounts
+
+**Investing (Investor role)**
+- Buy / sell without short-selling exposure
+- Portfolio reports, ASCII allocation charts, JSON export
+- Withdrawal limits tied to KYC level (Basic / Standard / Premium)
+
+**Administration (Admin role)**
+- Add, update, and deactivate assets
+- Publish market news that moves the affected asset's price
+- Promote users to VIP, ban/unban accounts
+- Run a market simulation tick (random ±5% price movement across all active assets)
+- View all trades and the system transaction log
+
+**Cross-cutting**
+- Risk analysis: diversification index, largest-holding concentration, high-risk flagging
+- File-based logging (`Data/logs.txt`) with timestamp, level, and description on every significant event
+- All state persisted as JSON (`Data/*.json`), polymorphic types (`User`, `Asset`) handled via custom `JsonConverter`s
+- Branded HTML email notifications (registration, OTP, trade receipts, password reset, stop-loss alerts) via MailKit, with a plain-text fallback
+
+## Tech stack
+
+| Concern | Library |
+|---|---|
+| Password hashing | `BCrypt.Net-Next` |
+| Input validation | `FluentValidation` |
+| Email (SMTP) | `MailKit` / `MimeKit` |
+| Configuration | `Microsoft.Extensions.Configuration` (JSON + environment variables) |
+| Testing | `xunit`, `FluentAssertions`, `coverlet.collector` |
+
+Target framework: **.NET 10**.
+
+## Project structure
+
+```
+TradingPlatform_NL/
+├── Models/
+│   ├── Users/         User, Admin, Trader, Investor
+│   ├── Assets/        Asset, Stock, Crypto, Bond, Commodity, HistoricalPrice, PricePoint, MarketNews
+│   ├── Trading/        Portfolio, UserAsset, ShortPosition, ShortCoverResult, PendingOrder, Trade, TransactionLog
+│   └── Enums/          UserRole, AssetType, TradeType, TradeStatus, OrderType, KycLevel, InvestmentStrategy, LogLevel, NewsImpact
+├── Services/
+│   ├── AuthService, EmailService, LoggerService, MarketService, ReportService, TradeService
+│   └── Risk/            RiskService, RiskReport, TypeAllocation
+├── Interfaces/          IAuthService, IMarketService, IReportService, ITradeService
+├── Validators/          FluentValidation rules, one Input DTO + one Validator per validated model
+├── Helpers/              MenuHelper, ConsoleHelper, TablePrinter, ChartHelper
+├── Infrastructure/Converters/   AssetJsonConverter, UserJsonConverter (polymorphic JSON)
+├── Data/                  DataService — generic JSON load/save
+├── Config/                appsettings.json
+└── Program.cs
+
+TradingPlatform.Tests/     174 unit tests (xunit + FluentAssertions)
+```
+
+## Setup
+
+### 1. Configure SMTP (optional)
+
+The app works without email configured — if sending fails, OTP and reset codes print to the console as a fallback. To send real emails, set these environment variables rather than editing `appsettings.json` directly:
+
+```powershell
+setx Smtp__Username "your-address@gmail.com"
+setx Smtp__Password "your-gmail-app-password"
+```
+
+Use a [Gmail App Password](https://myaccount.google.com/apppasswords), not your account password.
+
+### 2. Run
+
+```bash
+dotnet run --project TradingPlatform_NL
+```
+
+A default admin account is seeded on first run: `admin@trading.ge` / `Admin123!`.
+
+### 3. Test
+
+```bash
+dotnet test
+```
+
+## Data
+
+All application data lives under `Data/` (created automatically on first run):
+
+| File | Contents |
+|---|---|
+| `users.json` | Registered accounts |
+| `assets.json` | Market instruments |
+| `portfolios.json` | Cash balances, holdings, short positions |
+| `trades.json` | Executed trade history |
+| `transaction_logs.json` | Admin-facing operation log |
+| `market_news.json` | Published news items |
+| `historical_prices.json` | Per-asset price history |
+| `logs.txt` | Application event log |
+
+This is runtime-generated state, not source — worth adding to `.gitignore` if it isn't already.

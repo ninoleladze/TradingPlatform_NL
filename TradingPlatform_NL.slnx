@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TradingPlatform.Tests/TradingPlatform.Tests.csproj" />
+  <Project Path="TradingPlatform_NL/TradingPlatform_NL.csproj" />
+</Solution>
