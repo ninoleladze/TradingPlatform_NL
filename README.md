@@ -2,7 +2,7 @@
 
 A menu-driven C# console application simulating a multi-asset trading platform. Users register as a **Trader**, **Investor**, or **Admin**, each with a distinct role and menu, and trade virtual stocks, crypto, bonds, and commodities against a simulated market.
 
-Built as a final project for the C# Programming Fundamentals course at IT Step Academy.
+Built as a project for the C# Programming Fundamentals course at IT Step Academy.
 
 ## Features
 
