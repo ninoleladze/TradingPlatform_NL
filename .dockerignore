@@ -1,0 +1,8 @@
+**/bin/
+**/obj/
+**/Data/*.json
+**/Data/logs.txt
+.git/
+.vs/
+docs/
+TradingPlatform.Tests/

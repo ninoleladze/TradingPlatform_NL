@@ -38,6 +38,9 @@ public class EmailService
 
     public bool SendEmail(string toEmail, string toName, string subject, string htmlBody, string textBody, int retries = 2)
     {
+        if (string.IsNullOrWhiteSpace(_username) || string.IsNullOrWhiteSpace(_password))
+            return false; // SMTP not configured: callers fall back to console output
+
         for (int attempt = 0; attempt <= retries; attempt++)
         {
             try
