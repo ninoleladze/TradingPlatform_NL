@@ -62,7 +62,7 @@ public static class TablePrinter
         Console.Write($"  {left}");
         for (int i = 0; i < widths.Length; i++)
         {
-            Console.Write(new string('─', widths[i] + 1));
+            Console.Write(new string('─', widths[i]));
             Console.Write(i < widths.Length - 1 ? middle : right);
         }
         Console.ResetColor();

@@ -793,7 +793,7 @@ public class MenuHelper
         Console.WriteLine("  ║       ██║   ██████╔╝███████║██║  ██║██║██╔██╗██║██║  ███╗║");
         Console.WriteLine("  ║       ██║   ██╔══██╗██╔══██║██║  ██║██║██║╚████║██║   ██║║");
         Console.WriteLine("  ║       ██║   ██║  ██║██║  ██║██████╔╝██║██║ ╚███║╚██████╔╝║");
-        Console.WriteLine("  ║       ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚══╝ ╚═════╝║");
+        Console.WriteLine("  ║       ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝╚═╝  ╚══╝ ╚═════╝ ║");
         Console.ForegroundColor = ConsoleColor.Yellow;
         Console.WriteLine("  ║              PLATFORM  —  Simulate. Invest. Grow.        ║");
         Console.ForegroundColor = ConsoleColor.Cyan;

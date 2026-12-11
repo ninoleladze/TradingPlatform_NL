@@ -16,9 +16,9 @@ public class ReportService : IReportService
         var report = _risk.Analyze(user, portfolio, assets);
 
         Console.ForegroundColor = ConsoleColor.Cyan;
-        Console.WriteLine($"\n{'=',60}");
+        Console.WriteLine($"\n  {new string('=', 60)}");
         Console.WriteLine($"  PORTFOLIO SUMMARY — {user.Username} ({user.GetRoleDisplay()})");
-        Console.WriteLine($"{'=',60}");
+        Console.WriteLine($"  {new string('=', 60)}");
         Console.ResetColor();
 
         Console.ForegroundColor = ConsoleColor.Green;

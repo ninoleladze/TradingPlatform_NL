@@ -13,7 +13,7 @@ public static class ConsoleHelper
 
     public static void Header(string title)
     {
-        var inner = BoxWidth - 4;
+        var inner = BoxWidth - 6;
         var pad   = title.Length < inner ? title.PadRight(inner) : title[..inner];
         Console.ForegroundColor = ConsoleColor.Cyan;
         Console.WriteLine($"\n  ╔{Repeat('═', BoxWidth - 2)}╗");
@@ -43,10 +43,10 @@ public static class ConsoleHelper
 
     public static void BeginMenu(string title)
     {
-        var inner = BoxWidth - 6;
-        var pad   = title.Length < inner ? title.PadRight(inner) : title[..inner];
+        var maxTitle = BoxWidth - 10;
+        var text     = title.Length <= maxTitle ? title : title[..maxTitle];
         Console.ForegroundColor = ConsoleColor.DarkCyan;
-        Console.WriteLine($"\n  ┌──  {pad}  ─┐");
+        Console.WriteLine($"\n  ┌──  {text}  {Repeat('─', BoxWidth - 8 - text.Length)}┐");
         Console.ResetColor();
     }
 
@@ -58,7 +58,8 @@ public static class ConsoleHelper
         Console.Write($"[{key}]");
         Console.ForegroundColor = color;
         var text = $"  {label}";
-        var padded = text.Length < BoxWidth - 10 ? text.PadRight(BoxWidth - 10) : text;
+        var width  = BoxWidth - 8 - key.Length;
+        var padded = text.Length < width ? text.PadRight(width) : text;
         Console.Write(padded);
         Console.ForegroundColor = ConsoleColor.DarkCyan;
         Console.WriteLine("  │");
