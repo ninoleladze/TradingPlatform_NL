@@ -4,6 +4,30 @@ A menu-driven C# console application simulating a multi-asset trading platform. 
 
 Built as a project for the C# Programming Fundamentals course at IT Step Academy.
 
+<p align="center">
+  <img src="docs/screenshots/01-main-menu.png" alt="TradingPlatform main menu" width="640">
+</p>
+
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><b>Login with email 2FA</b><br><img src="docs/screenshots/02-login-2fa.png" alt="Login with 2FA one-time code"></td>
+    <td align="center"><b>Trader dashboard</b><br><img src="docs/screenshots/03-trader-dashboard.png" alt="Trader dashboard menu"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Market — all assets</b><br><img src="docs/screenshots/04-market.png" alt="Market overview grouped by asset type"></td>
+    <td align="center"><b>Price history chart</b><br><img src="docs/screenshots/06-price-chart.png" alt="ASCII price history chart with sparkline"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Trader portfolio (with short position)</b><br><img src="docs/screenshots/05-trader-portfolio.png" alt="Trader portfolio with P&amp;L and open short"></td>
+    <td align="center"><b>Investor report &amp; risk analysis</b><br><img src="docs/screenshots/07-investor-report.png" alt="Investor portfolio report with allocation and risk analysis"></td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><b>Admin panel — user management</b><br><img src="docs/screenshots/08-admin-users.png" alt="Admin panel user management table" width="640"></td>
+  </tr>
+</table>
+
 ## Features
 
 **Authentication**
