@@ -4,6 +4,8 @@ A menu-driven C# console application simulating a multi-asset trading platform. 
 
 Built as a project for the C# Programming Fundamentals course at IT Step Academy.
 
+**▶ Live demo: [tradingplatform-nl.onrender.com](https://tradingplatform-nl.onrender.com)** runs the real console app in your browser (via [ttyd](https://github.com/tsl0922/ttyd)). Log in as `admin@trading.ge` / `Admin123!` or create your own account. The 2FA code is shown on screen in demo mode. On the free tier, the first load can take up to a minute while the server wakes up, and demo data resets on every redeploy.
+
 <p align="center">
   <img src="docs/screenshots/01-main-menu.png" alt="TradingPlatform main menu" width="640">
 </p>
