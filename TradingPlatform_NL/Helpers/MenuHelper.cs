@@ -62,11 +62,15 @@ public class MenuHelper
         if (user.IsBanned) { ConsoleHelper.Error("Account suspended. Contact support."); ConsoleHelper.PressAnyKey(); return; }
 
         var otp       = _auth.GenerateOtp(email);
+        // The seeded admin is a public demo account with no real inbox, so its code is shown on screen.
+        var isDemoAdmin = email.Equals(AuthService.SeedAdminEmail, StringComparison.OrdinalIgnoreCase);
         bool emailSent = false;
-        try { emailSent = _email.SendOtp(email, user.Username, otp); } catch { }
+        if (!isDemoAdmin)
+            try { emailSent = _email.SendOtp(email, user.Username, otp); } catch { }
 
-        if (emailSent) ConsoleHelper.Info($"2FA code sent to {email}.");
-        else           ConsoleHelper.Warning($"Email unavailable. Your OTP (dev mode): {otp}");
+        if (isDemoAdmin)    ConsoleHelper.Warning($"Demo admin account. Your OTP: {otp}");
+        else if (emailSent) ConsoleHelper.Info($"2FA code sent to {email}.");
+        else                ConsoleHelper.Warning($"Email unavailable. Your OTP (dev mode): {otp}");
 
         var entered = ConsoleHelper.ReadString("Enter 6-digit OTP");
         if (!_auth.ValidateOtp(email, entered))

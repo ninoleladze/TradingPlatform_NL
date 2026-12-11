@@ -26,6 +26,7 @@ public class EmailService
     private readonly string _username;
     private readonly string _password;
     private readonly string _fromName;
+    private readonly string _fromAddress;
 
     public EmailService(IConfiguration config)
     {
@@ -34,6 +35,9 @@ public class EmailService
         _username = config["Smtp:Username"] ?? string.Empty;
         _password = config["Smtp:Password"] ?? string.Empty;
         _fromName = config["Smtp:FromName"] ?? "TradingPlatform";
+        // Relays such as Brevo log in with one address but send from a separately verified one.
+        var from = config["Smtp:FromAddress"];
+        _fromAddress = string.IsNullOrWhiteSpace(from) ? _username : from;
     }
 
     public bool SendEmail(string toEmail, string toName, string subject, string htmlBody, string textBody, int retries = 2)
@@ -224,7 +228,7 @@ public class EmailService
     private MimeMessage BuildMessage(string toEmail, string toName, string subject, string htmlBody, string textBody)
     {
         var message = new MimeMessage();
-        message.From.Add(new MailboxAddress(_fromName, _username));
+        message.From.Add(new MailboxAddress(_fromName, _fromAddress));
         message.To.Add(new MailboxAddress(toName, toEmail));
         message.Subject = subject;
         message.Body = new BodyBuilder { HtmlBody = htmlBody, TextBody = textBody }.ToMessageBody();

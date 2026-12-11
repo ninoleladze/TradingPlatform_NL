@@ -8,6 +8,8 @@ namespace TradingPlatform.Services;
 
 public class AuthService : IAuthService
 {
+    public const string SeedAdminEmail = "admin@trading.ge";
+
     private List<User> _users;
     private readonly EmailService _email;
     private readonly Dictionary<string, (string Otp, DateTime Expiry, int Attempts)> _otpStore = new();
@@ -158,7 +160,7 @@ public class AuthService : IAuthService
     {
         if (_users.Any(u => u.Role == UserRole.Admin)) return;
         var admin = new Admin();
-        admin.SetCredentials("Admin", "admin@trading.ge", BC.HashPassword("Admin123!"));
+        admin.SetCredentials("Admin", SeedAdminEmail, BC.HashPassword("Admin123!"));
         admin.AssignPortfolio(Guid.NewGuid());
         _users.Add(admin);
         SaveUsers();
