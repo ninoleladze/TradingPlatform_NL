@@ -4,7 +4,7 @@ A menu-driven C# console application simulating a multi-asset trading platform. 
 
 Built as a project for the C# Programming Fundamentals course at IT Step Academy.
 
-**▶ Live demo: [tradingplatform-nl.onrender.com](https://tradingplatform-nl.onrender.com)** runs the real console app in your browser (via [ttyd](https://github.com/tsl0922/ttyd)). Log in as `admin@trading.ge` / `Admin123!` or create your own account. The 2FA code is shown on screen in demo mode. On the free tier, the first load can take up to a minute while the server wakes up, and demo data resets on every redeploy.
+**▶ Live demo: [tradingplatform-nl.onrender.com](https://tradingplatform-nl.onrender.com)** runs the real console app in your browser (via [ttyd](https://github.com/tsl0922/ttyd)). Email is live: register with a real address and you get a welcome email, your 2FA login codes and trade receipts in your inbox (sent through Brevo SMTP). To just look around, log in to the demo admin account `admin@trading.ge` / `Admin123!`. It has no real inbox, so its 2FA code is shown on screen. On the free tier, the first load can take up to a minute while the server wakes up, and demo data resets on every redeploy.
 
 <p align="center">
   <img src="docs/screenshots/01-main-menu.png" alt="TradingPlatform main menu" width="640">
@@ -108,6 +108,15 @@ setx Smtp__Password "your-gmail-app-password"
 ```
 
 Use a [Gmail App Password](https://myaccount.google.com/apppasswords), not your account password.
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `Smtp__Host` / `Smtp__Port` | SMTP server | `smtp.gmail.com` / `587` |
+| `Smtp__Username` / `Smtp__Password` | SMTP login (if either is empty, email is skipped and codes print to the console) | – |
+| `Smtp__FromAddress` | Sender address, if it differs from the login (needed for relays such as Brevo) | same as `Smtp__Username` |
+| `Smtp__FromName` | Sender display name | `TradingPlatform` |
+
+The live demo uses Brevo on `smtp-relay.brevo.com:2525`, because Render's free plan blocks outbound traffic on the standard SMTP ports.
 
 ### 2. Run
 
